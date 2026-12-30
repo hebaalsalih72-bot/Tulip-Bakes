@@ -1,0 +1,137 @@
+/* The four groups follow the printed menu, with live size and cart controls. */
+body:has(.menu-intro) { background: #fff6ef; }
+.menu-intro { padding: 36px 0 28px; }
+.menu-intro h1 { font-size: clamp(50px,4.5vw,72px); margin-top: 3px; }
+#menu .catalog-tools { justify-content: center; margin-bottom: 66px; }
+#menu .chip { padding-inline: 16px; font-size: 14px; }
+#menu .search { background: #fffaf5; }
+#menu .search input { width: 150px; }
+.menu-board { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 64px 18px; }
+.menu-group {
+  background: #fffaf6;
+  border-radius: 30px;
+  border: 1px solid #dfbcb1;
+  box-shadow: 0 7px 18px #69321e05,inset 0 0 0 4px #fff4ee;
+  padding: 0 10px 28px;
+  text-align: center;
+  min-width: 0;
+  grid-column: 1/-1;
+}
+.menu-group.boxes,.menu-group.minis { grid-column: auto; }
+.menu-group:not([hidden]):only-child, .menu-group.boxes:not(:has(+ .minis:not([hidden]))),
+.menu-board:not(:has(.boxes:not([hidden]))) .minis { grid-column: 1/-1; }
+.menu-group h2 { display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin: -28px auto 22px; vertical-align: top;
+  border: 1px solid #e5b5ad; border-radius: 100px; padding: 8px 26px 10px; font-size: clamp(27px,2.4vw,38px);
+  color: #672c29; background: #fbe4df; box-shadow: inset 0 0 0 3px #ffece8; max-width: 95%; overflow-wrap: anywhere; }
+.menu-group h2 .icon { font-size: 19px; color: #c1636f; stroke-width: 1.4; transform: rotate(-18deg); }
+.menu-group h2 .icon:last-child { transform: rotate(18deg); }
+.menu-group .cards { display: flex; justify-content: center; gap: 26px 0; flex-wrap: wrap; }
+.menu-group .card { flex-basis: 20%; padding: 0 clamp(10px,1vw,18px); max-width: 350px; }
+.menu-group .card:not(:last-child)::after { content:""; position:absolute; right:0; top:0; width:1px; height:100%; background:#efdbd1; }
+.menu-group.boxes .card,.menu-group.bouquets .card { flex-basis: 33.333%; }
+.menu-group.minis .card { flex-basis: 50%; }
+.menu-group .card-info { padding: 10px 0 0; align-items: center; }
+.menu-group .card-info h3 { font-size: clamp(23px,1.85vw,32px); }
+.menu-group .card-info p { font-size: clamp(13px,1vw,16px); line-height: 1.45; margin-bottom: 14px; }
+.menu-group .fav { width: 34px; height: 34px; top: 0; right: 6%; font-size: 14px; border: 1px solid var(--border); }
+.menu-group .price-row { justify-content: center; gap: 6px 12px; flex-wrap: wrap; padding-top: 10px; }
+.menu-group .price-row b { font-size: 17px; color: #75352c; }
+.menu-group .price-row .btn { padding-inline: 14px; font-size: 13px; min-height: 38px; }
+.menu-group .price-row .icon { display: none; }
+.menu-group .card-img { width: 100%; }
+.cutout { background: #f9e9e0; }
+.card-img.cutout img,.product img.cutout { object-fit: contain; padding: 7%; filter: drop-shadow(0 7px 6px #67270620); }
+.menu-group .cutout { background: none; }
+.menu-group .cutout img { aspect-ratio: 1.12; padding: 0; }
+.menu-group .sizes { margin-top: auto; }
+.menu-group .sizes + .price-row { margin-top: 0; }
+.sizes { display: flex; gap: 2px; border-radius: 24px; padding: 3px; background: #f6e9e1; width: 100%; max-width: 260px; }
+.sizes button { flex: 1; font-size: 13px; font-weight: 600; padding: 7px 1px; border-radius: 22px; }
+.sizes button[aria-pressed=true] { background: #fff; color: #812b39; box-shadow: 0 1px 6px #713f3424; }
+.sizes button:hover { color: var(--rose); }
+.product .sizes { margin-bottom: 14px; }
+.card .sizes { margin-bottom: 8px; }
+.private { color: var(--rose); }
+.stack .inline { flex-wrap: wrap; }
+@media (max-width:1200px) {
+  #menu.wrap { width: 94%; }
+  .menu-group .card { padding: 0 10px; }
+  .menu-group .price-row { flex-direction: column; }
+  .menu-group .price-row .btn { width: 100%; max-width: 188px; }
+  .menu-group .card-info h3 { font-size: 24px; }
+  .menu-group .sizes button { font-size: 12px; }
+}
+@media (max-width:975px) {
+  .menu-board { grid-template-columns: minmax(0,1fr); gap: 52px; }
+  .menu-group .card { flex-basis: 33.333%; }
+  .menu-group h2 { font-size: 30px; }
+  #menu .catalog-tools { display: grid; justify-items: center; justify-content: stretch; }
+  #menu .filters { justify-content: center; }
+  #menu .search input { width: 100%; }
+  #menu .search { width: min(100%,420px); }
+  .menu-group .cutout img { max-height: 240px; }
+}
+@media (max-width:760px) {
+  #menu.wrap { width: 93%; }
+  #menu .catalog-tools { gap: 15px; margin-bottom: 52px; }
+  #menu .chip { font-size: 12px; padding: 0 11px; min-height: 36px; }
+  #menu .filters { gap: 6px; }
+  .menu-intro { padding: 28px 0 20px; }
+  .menu-intro h1 { font-size: 46px; }
+  .menu-group { padding: 0 4px 22px; border-radius: 22px; }
+  .menu-group h2 { padding: 9px 16px; font-size: 25px; gap: 7px; margin: -22px auto 16px; }
+  .menu-group h2 .icon { font-size: 14px; }
+  .menu-group .fav { width: 32px; height: 32px; right: 6px; }
+  .menu-group .card-info h3 { font-size: 22px; margin-bottom: 6px; }
+  .menu-group .card-info p { font-size: 12px; margin-bottom: 10px; }
+  .menu-group .card { padding-inline: 9px; }
+  .menu-group .price-row { padding-top: 3px; }
+  .menu-group .price-row .btn { font-size: 13px; }
+  .card .sizes { margin-bottom: 5px; }
+  .card .sizes button { font-size: 12px; }
+}
+@media (max-width:580px) {
+  .menu-group .card,.menu-group.boxes .card,.menu-group.bouquets .card { flex-basis: 50%; }
+  .menu-group .card:nth-child(even)::after { display:none; }
+  .menu-group h2 { font-size: 23px; }
+}
+@media (max-width:365px) {
+  .menu-group .card { padding-inline: 6px; }
+  .card .sizes button { font-size: 11px; }
+}
+.menu-intro { position: relative; }
+.menu-intro::after,.menu-intro::before {
+  content: ""; position: absolute; pointer-events: none; top: 8%; width: min(16vw,175px); height: 93%;
+  background: url('/images/tulips.webp') center / contain no-repeat; opacity:.85;
+}
+.menu-intro::before { left: 0; transform: scaleX(-1); }
+.menu-intro::after { right: 0; }
+.poster :is(.catalog-tools, .fav, .sizes, .add, .shared-price .price-row) { display:none; }
+.poster main { background:#fff3eb; padding: 0 30px 36px; }
+.poster #menu { width:100%; padding-bottom:0; }
+.poster .menu-intro { width:100%; padding:30px 0 64px; }
+.poster .menu-intro::after,.poster .menu-intro::before { top:3%; width:265px; height:83%; }
+.poster .menu-intro .brand { margin:auto; width:124px; }
+.poster .menu-intro h1 { font-size:80px; color:#723029; margin-top:4px; }
+.poster .menu-intro div { font-size:14px; letter-spacing:5px; font-weight:600; margin-top:7px; color:#985651; }
+.poster .menu-group { padding-bottom:24px; border-radius:32px; }
+.poster .menu-group h2 { font-size:39px; padding:9px 40px 12px; margin:-32px 0 20px; }
+.poster .menu-group h2 .icon { font-size:23px; }
+.poster .menu-group .card-info h3 { font-size:30px; font-weight:700; }
+.poster .menu-group .card-info p { font-size:17px; line-height:1.34; margin-bottom:0; }
+.poster .menu-group .price-row b,.poster .price-band b { font:700 36px var(--serif); color:#792f29; }
+.poster .price-band { display:inline-flex; background:#fbe3da; border:1px solid #e5b8aa; border-radius:60px; padding:10px 12px; margin-top:22px; }
+.poster .price-band span { font-size:20px; padding:0 38px; font-weight:600; display:flex; align-items:center; gap:22px; }
+.poster .price-band span+span { border-left:1px solid #d4a89d; }
+.poster .menu-board { gap:62px 14px; }
+.poster .poster-foot { letter-spacing:3px; font-size:22px; color:#783731; text-align:center; font-weight:600; padding-top:32px; }
+.poster .bouquets .cutout img { aspect-ratio:1.08; }
+.poster .minis h2 { font-size:35px; padding:11px 20px 14px; gap:10px; }
+.poster .minis .card-info h3 { font-size:26px; }
+.poster .flavors .cutout img { transform:scale(1.19); }
+.poster .boxes .cutout img { aspect-ratio:1.02; }
+.poster .boxes .card-info p { padding-inline:20px; }
+.poster .minis .card-info h3 { letter-spacing:-.05em; }
+.poster .boxes .cards { height:calc(100% - 58px); }
+.menu-group .card:has(~ .card):not(:has(~ .card:not([hidden])))::after { display:none; }
+.menu-group .card-img.cutout { border-radius:0; }
