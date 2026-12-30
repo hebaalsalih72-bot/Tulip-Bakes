@@ -82,7 +82,7 @@ export function createApp(db) {
 
 if (import.meta.main) {
   const db = openDatabase();
-  const host = process.env.HOST || '127.0.0.1';
+  const host = '0.0.0.0';
   const port = Number(process.env.PORT || 3000);
   const server = createApp(db).listen(port, host, () => {
     console.log(`Tulip Bakes · http://${host}:${port}`);
